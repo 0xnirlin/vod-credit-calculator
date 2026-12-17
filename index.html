@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Clip Maker VOD Credit & Cost Calculator (2026) | Free Streamer Math</title>
+  <meta name="description" content="Calculate monthly AI video clipping costs and credit burn across Ziztu Clip Maker, Opus Clip, Vizard, Klap, Eklipse, and Submagic based on your weekly VOD hours.">
+  <link rel="canonical" href="https://0xnirlin.github.io/vod-credit-calculator/">
+  <style>
+    :root { --bg:#f8f7f4; --card:#ffffff; --ink:#171717; --muted:#57534e; --border:#e7e5e4; --accent:#111827; --good:#0f766e; --good-bg:#f0fdfa; --warn:#b45309; --warn-bg:#fffbeb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 18px 64px; }
+    header { margin-bottom: 24px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--good); margin: 0 0 8px; }
+    h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.15; margin: 0 0 10px; }
+    .sub { color: var(--muted); max-width: 68ch; margin: 0; font-size: 1.02rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
+    input[type="number"], select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .preset { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: .85rem; cursor: pointer; font-weight: 500; }
+    .preset:hover { border-color: var(--ink); }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .stat { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+    .stat-k { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+    .stat-v { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .best { background: var(--good-bg); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+    .badge-good { background: #ccfbf1; color: var(--good); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .table-wrap { overflow-x: auto; }
+    a { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--accent); color: #fff; border-radius: 16px; padding: 22px 24px; margin-top: 24px; }
+    .cta h2 { margin: 0 0 4px; font-size: 1.2rem; }
+    .cta p { margin: 0; color: #d6d3d1; font-size: .94rem; }
+    .btn { display: inline-block; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 10px; white-space: nowrap; }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .link-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
+    .link-box h3 { margin: 0 0 6px; font-size: .98rem; }
+    .link-box p { margin: 0; font-size: .88rem; color: var(--muted); }
+    footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Open-Source Creator Utility · Verified Dec 2026</p>
+      <h1>AI Clip Maker VOD Credit & Cost Calculator</h1>
+      <p class="sub">Estimate how many processing minutes you burn per month on Twitch, Kick, and YouTube VODs, and compare real monthly costs across <a href="https://getziztu.com/clipper">Ziztu Clip Maker</a>, Opus Clip, Vizard, Klap, and Submagic.</p>
+    </header>
+
+    <section class="card" aria-label="VOD workload inputs">
+      <div class="controls">
+        <div>
+          <label for="vodsPerWeek">VODs or podcasts per week</label>
+          <input id="vodsPerWeek" type="number" min="1" max="30" step="1" value="3">
+        </div>
+        <div>
+          <label for="hoursPerVod">Average length per VOD (hours)</label>
+          <input id="hoursPerVod" type="number" min="0.25" max="12" step="0.25" value="2">
+        </div>
+        <div>
+          <label for="billing">Billing cycle</label>
+          <select id="billing">
+            <option value="monthly" selected>Monthly billing</option>
+            <option value="annual">Annual billing (effective $/mo)</option>
+          </select>
+        </div>
+      </div>
+      <div class="presets" aria-label="Common creator workloads">
+        <button class="preset" type="button" data-v="1" data-h="1.5">Weekly 90-min Podcast (6h/mo)</button>
+        <button class="preset" type="button" data-v="3" data-h="2">3x/wk 2-hr Streamer (26h/mo)</button>
+        <button class="preset" type="button" data-v="4" data-h="4">4x/wk 4-hr Kick/Twitch VODs (69h/mo)</button>
+        <button class="preset" type="button" data-v="1" data-h="0.5">Occasional 1-off Video (2h/mo)</button>
+      </div>
+      <div class="summary">
+        <div class="stat"><div class="stat-k">Monthly source hours</div><div class="stat-v" id="outHours">26.0 hrs</div></div>
+        <div class="stat"><div class="stat-k">Monthly processing mins</div><div class="stat-v" id="outMins">1,560 min</div></div>
+        <div class="stat"><div class="stat-k">Max single VOD length</div><div class="stat-v" id="outMaxVod">2.0 hrs</div></div>
+        <div class="stat"><div class="stat-k">Lowest-cost match</div><div class="stat-v" id="outBest">-</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Tool cost comparison table">
+      <h2 style="margin:0 0 10px;font-size:1.15rem">Monthly Cost & Single-VOD Limit Breakdown</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:.9rem">Most AI clippers charge 1 credit per minute of source video processed. If a single stream exceeds a tool's per-link cap, you have to split the VOD manually first.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool & Recommended Tier</th>
+              <th>Included Mins / Mo</th>
+              <th>Max Single VOD</th>
+              <th>Est. Cost / Mo</th>
+              <th>Effective $/Hour</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:1.15rem">Related Free Clipping Tools & Benchmarks</h2>
+      <div class="links">
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/tools/twitch-clip-downloader">Free Twitch Clip Downloader</a></h3>
+          <p>Download public Twitch clips in MP4 with zero login or watermark before editing.</p>
+        </div>
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/tools/kick-clip-downloader">Free Kick Clip Downloader</a></h3>
+          <p>Grab public Kick clips straight from the browser with no account required.</p>
+        </div>
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/blog/opus-clip-pricing">Opus Clip Pricing & Credit Math</a></h3>
+          <p>Line-by-line credit burn breakdown comparing monthly plans, rollover rules, and watermarks.</p>
+        </div>
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/blog/opus-clip-alternatives">Opus Clip Alternatives (2026)</a></h3>
+          <p>Side-by-side comparison of free tiers, watermark rules, and long-VOD support.</p>
+        </div>
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/blog/best-clipping-software">Best Clipping Software Guide</a></h3>
+          <p>PC replay buffers (OBS, Medal, SteelSeries) vs cloud AI VOD clippers.</p>
+        </div>
+        <div class="link-box">
+          <h3><a href="https://getziztu.com/docs/mcp/clips">Clip Maker MCP for Claude</a></h3>
+          <p>Automate 10-hour YouTube, Twitch, and Kick VOD clipping directly from Claude via MCP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Test your next stream or podcast in Ziztu Clip Maker</h2>
+        <p>First 30-minute video free with no card, 7-day 60-minute watermark-free trial, or a $9 one-time 120-minute Clean Clip Pack. Reads up to 10-hour VOD links in one run.</p>
+      </div>
+      <a class="btn" href="https://getziztu.com/clipper">Open Ziztu Clip Maker</a>
+    </section>
+
+    <footer>
+      <p>Companion free GitHub Pages tools: <a href="https://0xnirlin.github.io/stream-clip-safe-zone/">Stream Clip Safe-Zone Checker (1080x1920)</a> · <a href="https://0xnirlin.github.io/clipping-cpm-calculator/">Clipping Campaign CPM & Break-Even Calculator</a> · <a href="https://github.com/0xnirlin/vod-credit-calculator">MIT Source on GitHub</a>.</p>
+      <p>Pricing data reflects published public plan rates checked December 2026. Exact minute allowances and overage packs vary by billing cycle.</p>
+    </footer>
+  </div>
+
+  <script>
+    const TOOLS = [
+      {
+        name: 'Ziztu Clip Maker',
+        url: 'https://getziztu.com/clipper',
+        maxVodHours: 10,
+        note: 'First 30m free (no card); 7-day 60m clean trial; up to 10h single VOD links.',
+        plans: [
+          { label: 'Clean Clip Pack (one-time)', mins: 120, m: 9, a: 9, oneTime: true },
+          { label: 'Standard', mins: 600, m: 20, a: 16 },
+          { label: 'Pro', mins: 1200, m: 40, a: 32 },
+          { label: 'Agency', mins: 4500, m: 149, a: 119 }
+        ]
+      },
+      {
+        name: 'Opus Clip',
+        url: 'https://getziztu.com/blog/opus-clip-pricing',
+        maxVodHours: 3,
+        note: 'Starter 150 cr/mo ($15); Pro 300 cr/mo ($29 mo / $14.50 yr on 3,600/yr pool). Free tier adds watermark.',
+        plans: [
+          { label: 'Starter', mins: 150, m: 15, a: 15 },
+          { label: 'Pro (1 seat)', mins: 300, m: 29, a: 14.5 },
+          { label: 'Pro (2x credit pack)', mins: 600, m: 58, a: 29 },
+          { label: 'Pro (5x credit pack)', mins: 1500, m: 145, a: 72.5 },
+          { label: 'Pro (15x credit pack)', mins: 4500, m: 435, a: 217.5 }
+        ]
+      },
+      {
+        name: 'Vizard',
+        url: 'https://getziztu.com/blog/opus-clip-vs-vizard',
+        maxVodHours: 4,
+        note: 'Creator 600 min/mo ($16 mo / $14.50 yr); Business 6,000 min/yr (~500/mo avg) or add-on packs.',
+        plans: [
+          { label: 'Creator', mins: 600, m: 16, a: 14.5 },
+          { label: 'Business (2x pack)', mins: 1200, m: 32, a: 29 },
+          { label: 'Business Scale', mins: 3600, m: 96, a: 87 },
+          { label: 'High Volume', mins: 6000, m: 160, a: 145 }
+        ]
+      },
+      {
+        name: 'Klap',
+        url: 'https://getziztu.com/blog/opus-clip-alternatives',
+        maxVodHours: 2,
+        note: 'Klap plan 10 videos/mo (up to 45m-2h each); Klap Pro 30 videos/mo. Caps per-video duration.',
+        plans: [
+          { label: 'Klap', mins: 450, m: 29, a: 23 },
+          { label: 'Klap Pro', mins: 1350, m: 79, a: 63 },
+          { label: 'Klap Pro x3', mins: 4050, m: 237, a: 189 }
+        ]
+      },
+      {
+        name: 'Submagic',
+        url: 'https://getziztu.com/blog/submagic-alternatives',
+        maxVodHours: 2,
+        note: 'Best known for animated captions; Magic Clips add-on scales by video count per month.',
+        plans: [
+          { label: 'Starter + Clips', mins: 180, m: 19, a: 12 },
+          { label: 'Pro', mins: 600, m: 39, a: 23 },
+          { label: 'Business', mins: 1800, m: 69, a: 41 },
+          { label: 'Agency Volume', mins: 4500, m: 172, a: 103 }
+        ]
+      }
+    ];
+
+    function pickPlan(tool, minsNeeded, billing) {
+      const sorted = [...tool.plans].sort((x, y) => x.mins - y.mins);
+      for (const p of sorted) {
+        if (p.mins >= minsNeeded) {
+          return { plan: p, cost: billing === 'annual' ? p.a : p.m, mult: 1 };
+        }
+      }
+      const biggest = sorted[sorted.length - 1];
+      const mult = Math.ceil(minsNeeded / biggest.mins);
+      return { plan: biggest, cost: (billing === 'annual' ? biggest.a : biggest.m) * mult, mult };
+    }
+
+    function render() {
+      const v = Math.max(0.25, Number(document.getElementById('vodsPerWeek').value) || 1);
+      const h = Math.max(0.25, Number(document.getElementById('hoursPerVod').value) || 1);
+      const billing = document.getElementById('billing').value;
+      const monthlyHours = v * h * 4.33;
+      const monthlyMins = Math.ceil(monthlyHours * 60);
+
+      document.getElementById('outHours').textContent = monthlyHours.toFixed(1) + ' hrs';
+      document.getElementById('outMins').textContent = monthlyMins.toLocaleString('en-US') + ' min';
+      document.getElementById('outMaxVod').textContent = h.toFixed(1) + ' hrs';
+
+      const computed = TOOLS.map((t) => {
+        const res = pickPlan(t, monthlyMins, billing);
+        const vodWarn = h > t.maxVodHours;
+        return { tool: t, ...res, vodWarn, perHr: res.cost / monthlyHours };
+      }).sort((a, b) => a.cost - b.cost);
+
+      const best = computed[0];
+      document.getElementById('outBest').textContent = `${best.tool.name} ($${best.cost.toFixed(0)}/mo)`;
+
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = computed.map((r, i) => {
+        const tierLabel = r.mult > 1 ? `${r.plan.label} x${r.mult}` : r.plan.label;
+        const capBadge = r.vodWarn
+          ? `<span class="badge badge-warn">Needs split (&gt;${r.tool.maxVodHours}h)</span>`
+          : `<span class="badge badge-good">Up to ${r.tool.maxVodHours}h</span>`;
+        const costText = r.plan.oneTime ? `$${r.cost.toFixed(0)} one-time` : `$${r.cost.toFixed(2)}/mo`;
+        return `<tr class="${i === 0 ? 'best' : ''}">
+          <td><strong><a href="${r.tool.url}">${r.tool.name}</a></strong><br><span style="color:var(--muted);font-size:.85rem">${tierLabel}</span></td>
+          <td>${(r.plan.mins * r.mult).toLocaleString('en-US')} min</td>
+          <td>${capBadge}</td>
+          <td><strong>${costText}</strong></td>
+          <td>$${r.perHr.toFixed(2)}/hr</td>
+          <td style="font-size:.86rem;color:var(--muted)">${r.tool.note}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    ['vodsPerWeek', 'hoursPerVod', 'billing'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+    document.querySelectorAll('.preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('vodsPerWeek').value = btn.dataset.v;
+        document.getElementById('hoursPerVod').value = btn.dataset.h;
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
